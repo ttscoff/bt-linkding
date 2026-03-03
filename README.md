@@ -1,52 +1,90 @@
 # bt-linkding
 
-A port of the [linkding extension](https://github.com/sissbruecker/linkding-extension/) that opens the bookmark panel in a **persistent popup window** instead of the default toolbar popover (the small dropdown that closes when you click outside).
+A port of the [linkding extension][1] that opens the
+bookmark panel in a __persistent popup window__ instead of
+the default toolbar popover (the small dropdown that closes
+when you click outside).
 
-The purpose of this change is to allow you to navigate away from the bookmark panel without losing your work—for example, to copy text from the current page or paste from another window. The window stays open until you click **Save**, **Update**, or **Cancel**.
+The purpose of this change is to allow you to navigate away
+from the bookmark panel without losing your work---for
+example, to copy text from the current page or paste from
+another window. The window stays open until you click
+__Save__, __Update__, or __Cancel__.
 
-**Features**
-- Quickly add a bookmark for the current tab (keyboard shortcut: <kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd>)
-- Search bookmarks through the Omnibox / address bar (keyword: <kbd>ld</kbd>)
-- Tag autocomplete, automatic page description detection, and all other functionality from the original extension
+__Features__
+
+* Quickly add a bookmark for the current tab (keyboard
+  shortcut: <kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd>)
+* Search bookmarks through the Omnibox / address bar
+  (keyword: <kbd>ld</kbd>)
+* Tag autocomplete, automatic page description detection,
+  and all other functionality from the original extension
 
 Works with: Firefox, Chrome
 
-**Screenshot**
+__Screenshot__
 
-![Screenshot](/docs/screenshot.png?raw=true "Screenshot")
+![Screenshot][2]
 
 ## Installation
 
-This fork is not published to browser extension stores. Use manual installation below.
+This fork is not published to browser extension stores. Use
+manual installation below.
 
 ## Manual installation
 
 ### Firefox
 
-Run the build as described below and then follow the instructions [here](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Your_first_WebExtension#installing) to load it into Firefox.
+Run the build as described below and then follow the
+instructions [here][3] to load it into Firefox.
 
 ### Chrome
 
-Run the build as described below and then follow the instructions [here](https://developer.chrome.com/docs/extensions/mv3/getstarted/#manifest) to load it into Chrome.
+Run the build as described below and then follow the
+instructions [here][4] to load it into Chrome.
 
 ## Build
 
-**Requirements**
-- Latest LTS Node version
-- Latest LTS NPM version
-- bash
-- zip
+__Requirements__
 
-Run the following bash script to generate a build (might need to make the file executable using `chmod +x build.sh`):
+* Latest LTS Node version
+* Latest LTS NPM version
+* bash
+* zip
+
+Firefox and Chrome require different background script formats.
+Use the appropriate build command before loading or packaging:
+
 ```
-./build.sh
+# For Firefox (background scripts)
+npm run build:firefox
+
+# For Chrome (service worker)
+npm run build:chrome
 ```
 
-The script does:
-- Install all dependencies using NPM
-- Runs rollup to transpile and minify source files, with output written to `build`
-- Packages the extension contents into a zip file in the `dist` folder
+This updates `manifest.json` for the target browser. Then either:
 
-After the build, the root directory contains the complete, unpackaged extension. Use the `manifest.json` file to load it manually into the browser.
+* Load the unpacked extension from the project root (use the
+  root directory when prompted)
+* Or run `./build.sh` to create a zip in the `dist` folder
 
-The packaged extension can be found in the `dist` folder.
+The default `npm run build` keeps the current manifest (Firefox
+format by default).
+
+## Publishing to extension stores
+
+To create packages for the Firefox and Chrome stores:
+
+```
+npm run package:firefox   # → dist/bt-linkding-1.0.0-firefox.zip
+npm run package:chrome    # → dist/bt-linkding-1.0.0-chrome.zip
+```
+
+See [docs/PUBLISHING.md](docs/PUBLISHING.md) for full store submission instructions.
+
+[1]: https://github.com/sissbruecker/linkding-extension/
+[2]: /docs/screenshot.png?raw=true "Screenshot"
+[3]: https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Your_first_WebExtension#installing
+[4]: https://developer.chrome.com/docs/extensions/mv3/getstarted/#manifest
+

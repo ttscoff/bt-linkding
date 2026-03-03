@@ -137,11 +137,18 @@ export class PopupForm extends LitElement {
     this.loading = false;
 
     if (this.configuration.useBrowserMetadata) {
-      this.title = browserMetadata.title;
-      this.description = browserMetadata.description;
+      this.title = browserMetadata?.title ?? "";
+      this.description = browserMetadata?.description ?? "";
+    } else if (serverMetadata?.metadata) {
+      this.title = serverMetadata.metadata.title ?? "";
+      this.description = serverMetadata.metadata.description ?? "";
     } else {
-      this.title = serverMetadata.metadata.title;
-      this.description = serverMetadata.metadata.description;
+      this.title = "";
+      this.description = "";
+    }
+    // Fallback to tab title if we have no metadata
+    if (!this.title && this.tabInfo?.title) {
+      this.title = this.tabInfo.title;
     }
 
     this.shared = this.configuration.shareSelected;

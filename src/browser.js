@@ -29,8 +29,9 @@ function isFirefox() {
   return typeof browser !== "undefined";
 }
 
-function useChromeScripting() {
-  return typeof chrome !== "undefined" && !!chrome.scripting;
+function useScriptingAPI() {
+  const b = typeof browser !== "undefined" ? browser : chrome;
+  return typeof b !== "undefined" && !!b.scripting;
 }
 
 export async function getBrowserMetadata(tabId) {
@@ -58,7 +59,7 @@ export async function getBrowserMetadata(tabId) {
     return { title: "", description: "" };
   }
 
-  if (useChromeScripting()) {
+  if (useScriptingAPI()) {
     function getMetadata() {
       const title =
         document.querySelector("title")?.textContent ||

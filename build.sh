@@ -11,7 +11,7 @@ INCLUDE_ITEMS=("manifest.json" "build" "icons" "options" "popup" "styles")
 # Update dependencies
 npm install
 
-# Run rollup build
+# Run rollup build (use existing manifest; run build:firefox or build:chrome first for store packages)
 npm run build
 
 # Create dist directory if it doesn't exist
@@ -30,8 +30,10 @@ if [ -z "$VERSION" ]; then
     exit 1
 fi
 
+# Optional suffix for browser-specific packages (e.g., firefox, chrome)
+SUFFIX="${1:-}"
 # Define output file
-ZIP_FILE="$DIST_DIR/${EXTENSION_NAME}-${VERSION}.zip"
+ZIP_FILE="$DIST_DIR/${EXTENSION_NAME}-${VERSION}${SUFFIX:+-$SUFFIX}.zip"
 
 # Build the zip
 echo "Packaging extension version $VERSION into $ZIP_FILE..."
