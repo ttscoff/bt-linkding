@@ -45,10 +45,11 @@
     "tabs",
     "storage",
     "contextMenus",
-    "scripting"
+    "scripting",
+    "activeTab"
   ],
 
-  "host_permissions": [
+  "optional_host_permissions": [
     "http://*/*",
     "https://*/*"
   ]

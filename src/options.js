@@ -1,6 +1,7 @@
 import { LitElement, html } from "lit";
 import { getConfiguration, saveConfiguration } from "./configuration.js";
 import { LinkdingApi } from "./linkding.js";
+import { requestLinkdingHostPermission } from "./browser.js";
 import { icons } from "./icons";
 
 export class Options extends LitElement {
@@ -63,7 +64,7 @@ export class Options extends LitElement {
   async handleSubmit(e) {
     e.preventDefault();
     const config = {
-      baseUrl: this.baseUrl,
+      baseUrl: this.baseUrl.trim().replace(/\/$/, ""),
       token: this.token,
       default_tags: this.default_tags,
       unreadSelected: this.unreadSelected,
@@ -74,6 +75,13 @@ export class Options extends LitElement {
       closeAddBookmarkWindowOnSave: this.closeAddBookmarkWindowOnSave,
       closeAddBookmarkWindowOnSaveMs: this.closeAddBookmarkWindowOnSaveMs,
     };
+
+    const hasPermission = await requestLinkdingHostPermission(config.baseUrl);
+    if (!hasPermission) {
+      this.isSuccess = false;
+      this.isError = true;
+      return;
+    }
 
     const testResult = await new LinkdingApi(config).testConnection(config);
 
@@ -118,7 +126,8 @@ export class Options extends LitElement {
           <div class="form-input-hint">
             The base URL of your linkding installation, <b>without</b> the
             <samp>/bookmark</samp>
-            path or a trailing slash
+            path or a trailing slash. Saving will request permission to access
+            this server.
           </div>
         </div>
         <div class="form-group">

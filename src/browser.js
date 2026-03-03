@@ -197,3 +197,25 @@ export function createTab(url) {
   const browser = getBrowser();
   browser.tabs.create({ url });
 }
+
+/**
+ * Request host permission for the user's linkding server (Chrome only).
+ * Must be called before API requests when using optional_host_permissions.
+ * Returns true if permission was granted or already exists.
+ */
+export async function requestLinkdingHostPermission(baseUrl) {
+  const b = getBrowser();
+  if (!baseUrl || !b.permissions) return true;
+
+  try {
+    const url = new URL(baseUrl);
+    const origin = `${url.origin}/*`;
+
+    const granted = await b.permissions.contains({ origins: [origin] });
+    if (granted) return true;
+
+    return await b.permissions.request({ origins: [origin] });
+  } catch {
+    return false;
+  }
+}
