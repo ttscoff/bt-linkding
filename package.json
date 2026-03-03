@@ -1,6 +1,6 @@
 {
   "name": "bt-linkding",
-  "version": "1.15.0",
+  "version": "1.0.0",
   "description": "Companion extension for the linkding bookmark service",
   "license": "MIT",
   "author": "Sascha Ißbrücker",
