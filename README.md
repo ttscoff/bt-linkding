@@ -31,6 +31,8 @@ __Screenshot__
 This fork is not published to browser extension stores. Use
 manual installation below.
 
+**Update:** The extension is now available for Firefox via [the Firefox extensions marketplace](https://addons.mozilla.org/en-US/firefox/addon/bt-linkding/).
+
 ## Manual installation
 
 ### Firefox
