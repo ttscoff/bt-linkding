@@ -28,10 +28,14 @@ __Screenshot__
 
 ## Installation
 
-This fork is not published to browser extension stores. Use
-manual installation below.
 
-**Update:** The extension is now available for Firefox via [the Firefox extensions marketplace](https://addons.mozilla.org/en-US/firefox/addon/bt-linkding/).
+### Firefox
+
+The extension is now available for Firefox via [the Firefox extensions marketplace](https://addons.mozilla.org/en-US/firefox/addon/bt-linkding/).
+
+### Chrome
+
+Now available via the [Chrome Web Store](https://chromewebstore.google.com/detail/bt-linkding/kjadapfdpahhhbhlfcgeolgaddkffnpd?pli=1).
 
 ## Manual installation
 
